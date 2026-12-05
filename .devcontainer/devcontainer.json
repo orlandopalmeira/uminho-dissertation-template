@@ -1,0 +1,17 @@
+{
+    "name": "UMinho dissertation (TeX Live 2022)",
+    "build": { "dockerfile": "Dockerfile" },
+    "runArgs": ["--platform=linux/amd64"],
+    // Non-root user that already exists in the image, so that the files you
+    // create are not owned by root.
+    "remoteUser": "texlive",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "james-yu.latex-workshop",
+                "streetsidesoftware.code-spell-checker",
+                "streetsidesoftware.code-spell-checker-portuguese"
+            ]
+        }
+    }
+}

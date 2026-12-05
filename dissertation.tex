@@ -1,0 +1,49 @@
+\documentclass[12pt,a4paper]{report}
+
+% =====================================================================
+%  LANGUAGE OF YOUR DISSERTATION:   en = English    pt = Português
+\newcommand{\dissertationlanguage}{en}
+% =====================================================================
+%
+%  This is the file that gets compiled. You normally only change the line
+%  above. Everything you write lives in the en/ or pt/ folder:
+%     info.tex   your name, title, supervisors, ...
+%     main.tex   which chapters and appendices exist, and in which order
+
+\usepackage{template/dissertation}
+\makeglossaries
+\makeindex
+
+\ifdissertationpt
+  \input{pt/info}
+\else
+  \input{en/info}
+\fi
+
+% Citation style. As is, citations look like the published official PDF:
+%     [Doe and Roe, 2024]      Doe and Roe [2024]
+% For round brackets, (Doe and Roe, 2024), remove the % of the next line.
+%\bibpunct[,]{(}{)}{;}{a}{,}{,}
+\begin{document}
+\setlength{\parindent}{0em}
+
+%-- Covers
+\input{template/covers/Covers}
+
+%-- Document setup
+\newgeometry{right=25mm, left=25mm, top=25mm, bottom=25mm}
+\pagenumbering{roman}
+
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+
+%-- Your dissertation
+\ifdissertationpt
+  \input{pt/main}
+\else
+  \input{en/main}
+\fi
+
+\input{template/covers/BackCover}
+
+\end{document}

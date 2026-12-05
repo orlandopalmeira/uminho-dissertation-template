@@ -1,0 +1,58 @@
+{
+    // ---- Compiling (the actual build steps are in .latexmkrc) ----
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": ["%DOC%"]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk (XeLaTeX)",
+            "tools": ["latexmk"]
+        }
+    ],
+    // Compile when you save. Change to "never" to compile only on demand.
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.latex.search.rootFiles.include": ["dissertation.tex"],
+
+    // ---- Overleaf-like layout: source on the left, PDF on the right ----
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.view.pdf.tab.editorGroup": "right",
+    // Double-click in the PDF jumps to the source
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+    // Hide "Overfull/Underfull \hbox" noise
+    "latex-workshop.message.badbox.show": "none",
+
+    // ---- Editor ----
+    "editor.wordWrap": "on",
+    "cSpell.language": "en,pt-PT",
+
+    // Hide auxiliary files in the Explorer
+    "files.exclude": {
+        "**/*.aux": true,
+        "**/*.bbl": true,
+        "**/*.blg": true,
+        "**/*.fdb_latexmk": true,
+        "**/*.fls": true,
+        "**/*.idx": true,
+        "**/*.ilg": true,
+        "**/*.ind": true,
+        "**/*.lof": true,
+        "**/*.log": true,
+        "**/*.lot": true,
+        "**/*.out": true,
+        "**/*.toc": true,
+        "**/*.xdv": true,
+        "**/*.synctex.gz": true,
+        "**/*.acn": true,
+        "**/*.acr": true,
+        "**/*.alg": true,
+        "**/*.glg": true,
+        "**/*.glo": true,
+        "**/*.gls": true,
+        "**/*.glsdefs": true,
+        "**/*.ist": true
+    }
+}

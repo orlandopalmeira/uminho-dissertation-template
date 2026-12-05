@@ -1,0 +1,64 @@
+% =====================================================================
+%  ESTRUTURA DA DISSERTAÇÃO (versão portuguesa / Portuguese version)
+%  Acrescente, remova ou reordene aqui capítulos e apêndices.
+%  Uma linha começada por % é ignorada.
+% =====================================================================
+
+% Definições dos seus acrónimos e termos do glossário
+\input{pt/glossary}
+
+%-- Páginas iniciais
+\input{pt/preamble/Copyright}
+\input{pt/preamble/Acknowledgements}
+\input{pt/preamble/StatementofIntegrity}
+\input{pt/preamble/Abstract}
+
+\phantomsection
+\tableofcontents
+
+\cleardoublepage
+\listoffigures
+
+% Lista de tabelas
+\listoftables
+\clearpage
+
+% Acrónimos
+\printglossary[type=\acronymtype,nonumberlist, title={Acrónimos}]
+
+% Glossário
+\printglossary[title={Glossário}, nonumberlist]
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+%-- Dissertação
+\part{Material Introdutório}
+
+\input{pt/chapters/Introduction}
+\input{pt/chapters/StateOfTheArt}
+\input{pt/chapters/ProblemAndChallenges}
+
+\part{Corpo da Dissertação}
+
+\input{pt/chapters/Contribution}
+\input{pt/chapters/Applications}
+\input{pt/chapters/ConclusionsAndFutureWork}
+\input{pt/chapters/PlannedSchedule}
+
+%-- Bibliografia (as entradas estão em dissertation.bib) e índice
+\renewcommand{\baselinestretch}{1}
+\bibliographystyle{plainnat}
+\bibliography{dissertation}
+\printindex
+
+%-- Apêndices
+\appendix
+\renewcommand\chaptername{Apêndice}
+
+\part{Apêndices}
+
+\input{pt/appendices/SupportWork}
+\input{pt/appendices/DetailsOfResults}
+\input{pt/appendices/Listings}
+\input{pt/appendices/Tooling}

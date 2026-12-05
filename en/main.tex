@@ -1,0 +1,65 @@
+% =====================================================================
+%  STRUCTURE OF THE DISSERTATION (English version)
+%  Add, remove or reorder chapters and appendices here.
+%  A line starting with % is ignored.
+% =====================================================================
+
+% Your acronym and glossary definitions
+\input{en/glossary}
+
+%-- Front matter
+\input{en/preamble/Copyright}
+\input{en/preamble/Acknowledgements}
+\input{en/preamble/StatementofIntegrity}
+\input{en/preamble/Abstract}
+
+\phantomsection
+\tableofcontents
+
+\cleardoublepage
+\listoffigures
+
+% List of tables
+\renewcommand*{\listtablename}{List of Tables}
+\listoftables
+\clearpage
+
+% Acronyms
+\printglossary[type=\acronymtype,nonumberlist, title={Acronyms}]
+
+% Glossary
+\printglossary[title={Glossary}, nonumberlist]
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+%-- Dissertation
+\part{Introductory material}
+
+\input{en/chapters/Introduction}
+\input{en/chapters/StateOfTheArt}
+\input{en/chapters/ProblemAndChallenges}
+
+\part{Core of the Dissertation}
+
+\input{en/chapters/Contribution}
+\input{en/chapters/Applications}
+\input{en/chapters/ConclusionsAndFutureWork}
+\input{en/chapters/PlannedSchedule}
+
+%-- Bibliography (entries are in dissertation.bib) and index
+\renewcommand{\baselinestretch}{1}
+\bibliographystyle{plainnat}
+\bibliography{dissertation}
+\printindex
+
+%-- Appendices
+\appendix
+\renewcommand\chaptername{Appendix}
+
+\part{Appendices}
+
+\input{en/appendices/SupportWork}
+\input{en/appendices/DetailsOfResults}
+\input{en/appendices/Listings}
+\input{en/appendices/Tooling}

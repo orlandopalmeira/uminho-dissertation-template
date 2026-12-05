@@ -1,0 +1,40 @@
+{
+    "name": "overleaf-shortcuts",
+    "displayName": "Overleaf-style shortcuts (dissertation template)",
+    "description": "Overleaf keyboard shortcuts for LaTeX files, and the source | PDF layout.",
+    "version": "1.0.0",
+    "publisher": "dissertation-template",
+    "engines": { "vscode": "^1.89.0" },
+    "categories": ["Keymaps"],
+    "main": "./extension.js",
+    "activationEvents": ["workspaceContains:dissertation.tex"],
+    "contributes": {
+        "commands": [
+            {
+                "command": "dissertation.openLayout",
+                "title": "Open source and PDF side by side",
+                "category": "Dissertation"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "latex-workshop.build",
+                "key": "ctrl+enter",
+                "mac": "cmd+enter",
+                "when": "editorTextFocus && editorLangId == latex"
+            },
+            {
+                "command": "latex-workshop.shortcut.textbf",
+                "key": "ctrl+b",
+                "mac": "cmd+b",
+                "when": "editorTextFocus && !editorReadonly && editorLangId == latex"
+            },
+            {
+                "command": "latex-workshop.shortcut.textit",
+                "key": "ctrl+i",
+                "mac": "cmd+i",
+                "when": "editorTextFocus && !editorReadonly && editorLangId == latex"
+            }
+        ]
+    }
+}
