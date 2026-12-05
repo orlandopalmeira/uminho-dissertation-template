@@ -4,7 +4,8 @@
         {
             "name": "latexmk",
             "command": "latexmk",
-            "args": ["%DOC%"]
+            // File name only: a full path fails if a folder name has "%" or "~"
+            "args": ["%DOCFILE%"]
         }
     ],
     "latex-workshop.latex.recipes": [
@@ -16,14 +17,17 @@
     // Compile when you save. Change to "never" to compile only on demand.
     "latex-workshop.latex.autoBuild.run": "onSave",
     "latex-workshop.latex.search.rootFiles.include": ["dissertation.tex"],
+    "latex-workshop.latex.clean.args": ["-c", "%DOCFILE%.tex"],
+    // Do not clean and rebuild everything after each typo (latexmk copes)
+    "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": false,
 
     // ---- Overleaf-like layout: source on the left, PDF on the right ----
     "latex-workshop.view.pdf.viewer": "tab",
     "latex-workshop.view.pdf.tab.editorGroup": "right",
     // Double-click in the PDF jumps to the source
     "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
-    // Hide "Overfull/Underfull \hbox" noise
-    "latex-workshop.message.badbox.show": "none",
+    // Report text that sticks out into the margin, hide "Underfull" noise
+    "latex-workshop.message.badbox.show": "overfull",
 
     // ---- Editor ----
     "editor.wordWrap": "on",

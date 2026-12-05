@@ -1,8 +1,4 @@
 {
-    "recommendations": [
-        "ms-vscode-remote.remote-containers",
-        "james-yu.latex-workshop",
-        "streetsidesoftware.code-spell-checker",
-        "streetsidesoftware.code-spell-checker-portuguese"
-    ]
+    // The other extensions are installed inside the Dev Container.
+    "recommendations": ["ms-vscode-remote.remote-containers"]
 }
